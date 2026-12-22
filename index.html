@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wedding Restroom Basket Sign &amp; Hospitality Checklist Studio — Open-Source Printable 5x7 &amp; 4x6 Generator</title>
+  <meta name="description" content="Free, zero-dependency MIT open-source wedding bathroom basket sign generator (5x7 &amp; 4x6 printable tabletop cards) and non-shared hygiene checklist by PleasingCare." />
+  <link rel="canonical" href="https://pleasingcare.com/wedding-bathroom-basket-sign/" />
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #ffffff;
+      --ink: #1a211e;
+      --muted: #58635d;
+      --line: #e2dcd0;
+      --brand: #1c5b43;
+      --brand-dark: #144231;
+      --brand-soft: #eaf2ee;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 64px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 17px; max-width: 780px; margin: 0 0 28px; }
+    .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 6px 22px rgba(24, 32, 28, 0.04);
+    }
+    .card h2 { margin: 0 0 16px; font-size: 20px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cfc8ba;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+    }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } }
+    .preview-stage {
+      background: #efeae0;
+      border: 1px solid #dfd7c8;
+      border-radius: 14px;
+      padding: 26px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .sign-frame {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 5 / 7;
+      padding: 16px;
+      display: flex;
+      box-shadow: 0 16px 36px rgba(20, 26, 22, 0.12);
+      transition: all 0.2s ease;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .sign-frame.size-4x6 { max-width: 310px; aspect-ratio: 4 / 6; }
+    .sign-inner {
+      flex: 1;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .sign-eyebrow {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .sign-title { font-size: 25px; line-height: 1.22; font-weight: 400; margin: 14px 0 12px; }
+    .sign-frame.size-4x6 .sign-title { font-size: 21px; }
+    .sign-rule { width: 54px; height: 1px; margin: 0 auto 12px; opacity: 0.7; }
+    .sign-body { font-size: 13.5px; line-height: 1.58; margin: 0 auto; max-width: 94%; }
+    .sign-couple { font-size: 18px; font-style: italic; margin: 14px 0 3px; }
+    .sign-date {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--brand);
+    }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-outline { background: #fff; color: var(--brand); }
+    .checklist { list-style: none; padding: 0; margin: 14px 0 0; }
+    .checklist li {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #fcfbf8;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .checklist input[type="checkbox"] { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--brand); flex-shrink: 0; }
+    .chk-title { font-weight: 600; font-size: 15px; display: block; }
+    .chk-note { font-size: 13.5px; color: var(--muted); display: block; margin-top: 2px; }
+    .cta-box {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: var(--brand-soft);
+      border: 1px solid #cce0d6;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--brand); }
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .wrap { padding: 0; max-width: none; }
+      .grid { display: block; }
+      .card { border: none; box-shadow: none; padding: 0; }
+      .preview-stage { background: #fff; border: none; padding: 0.4in 0; }
+      .sign-frame { max-width: none; width: 5in; height: 7in; box-shadow: none; }
+      .sign-frame.size-4x6 { width: 4in; height: 6in; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="no-print">
+      <span class="eyebrow">Open-Source Bridal Stationery &amp; Hospitality Utility · MIT License</span>
+      <h1>Wedding Restroom Basket Sign &amp; Checklist Studio</h1>
+      <p class="sub">Design and print exact <strong>5 &times; 7 in</strong> or <strong>4 &times; 6 in</strong> tabletop hospitality signs in seconds—paired with a single-touch, non-shared restroom hygiene checklist for wedding planners, brides, and grooms.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card no-print" aria-label="Sign Customizer">
+        <h2>1. Customize Your Tabletop Frame Sign</h2>
+        <div class="row2">
+          <div class="field">
+            <label for="theme">Editorial Palette</label>
+            <select id="theme">
+              <option value="emerald" selected>Forest Emerald &amp; Ivory</option>
+              <option value="travertine">Warm Travertine &amp; Espresso</option>
+              <option value="blacktie">Black Tie Minimal</option>
+              <option value="blush">Soft Blush &amp; Sage</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="size">Frame Dimensions</label>
+            <select id="size">
+              <option value="5x7" selected>5 &times; 7 in (Standard Frame)</option>
+              <option value="4x6">4 &times; 6 in (Compact Vanity)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="lounge">Restroom Lounge</label>
+            <select id="lounge">
+              <option value="all" selected>All Guests / Both Lounges</option>
+              <option value="womens">Ladies Lounge</option>
+              <option value="mens">Gentlemen Lounge</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="preset">Message Tone</label>
+            <select id="preset">
+              <option value="dancefloor" selected>Refresh &amp; Return to Dance Floor</option>
+              <option value="flashphotos">Touch-Up Before Flash Photos</option>
+              <option value="hospitality">Classic Guest Hospitality</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="couple">Couple Names / Monogram</label>
+            <input id="couple" type="text" maxlength="60" value="Sarah &amp; Michael" />
+          </div>
+          <div class="field">
+            <label for="dateLine">Date or Venue Subline</label>
+            <input id="dateLine" type="text" maxlength="70" value="October 10 · Charleston, SC" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="customTitle">Optional Custom Headline (leave blank to use preset)</label>
+          <input id="customTitle" type="text" maxlength="80" placeholder="e.g., Freshen Up &amp; Celebrate All Night" />
+        </div>
+        <div class="field">
+          <label for="customBody">Optional Custom Message (leave blank to use preset)</label>
+          <textarea id="customBody" rows="2" maxlength="240" placeholder="Write a custom note for your wedding guests..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="printBtn">Print / Save as PDF</button>
+          <button type="button" class="btn btn-outline" id="downloadBtn">Download Standalone Print HTML</button>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Live Printable Card Preview">
+        <h2 class="no-print">2. Live Printable Frame Preview</h2>
+        <div class="preview-stage">
+          <div id="signFrame" class="sign-frame">
+            <div id="signInner" class="sign-inner">
+              <div id="signEyebrow" class="sign-eyebrow"></div>
+              <div>
+                <div id="signTitle" class="sign-title"></div>
+                <div id="signRule" class="sign-rule"></div>
+                <p id="signBody" class="sign-body"></p>
+              </div>
+              <div>
+                <p id="signCouple" class="sign-couple"></p>
+                <p id="signDate" class="sign-date"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="no-print" style="margin-top:22px;">
+          <h2 style="margin-bottom:6px;">3. Non-Shared Hygiene Restroom Tray Checklist</h2>
+          <p style="margin:0;color:var(--muted);font-size:14px;">Every item below uses single-touch or individually wrapped dispensing so 100+ guests stay fresh without sharing open powder puffs or jars.</p>
+          <ul id="checklistBox" class="checklist"></ul>
+        </div>
+
+        <div class="cta-box no-print">
+          <strong>Need exact blotting wallet quantities for your guest count?</strong>
+          <p style="margin:6px 0 12px;font-size:14.5px;color:var(--muted);">Pair this printable sign with the open-source <a href="https://pleasingcare.com/wedding-blotting-calculator/" style="color:var(--brand);font-weight:600;">Wedding Blotting Kit Calculator</a> or explore PleasingCare's oversized <code>125 &times; 75 mm</code> (+34%) single-sheet pop-up dispenser wallets (free US shipping on orders $24.95+).</p>
+          <div class="btn-row" style="margin-top:0;">
+            <a class="btn btn-primary" href="https://pleasingcare.com/wedding-bathroom-basket-sign/">Open Hosted Studio &amp; Pack Selector</a>
+            <a class="btn btn-outline" href="https://github.com/rocksit2013/wedding-bathroom-basket-sign">View MIT Source on GitHub</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="no-print">
+      Built &amp; open-sourced by <a href="https://pleasingcare.com/">PleasingCare</a> · Companion tools: <a href="https://pleasingcare.com/wedding-blotting-calculator/">Wedding Blotting Kit Calculator</a> &amp; <a href="https://pleasingcare.com/shine-index/">Daily Face-Shine Weather Index</a> · Paper: FSC&reg; C232489. Our paper is designed to biodegrade. (Applies strictly to uncoated blotting paper sheets.)
+    </footer>
+  </div>
+
+  <script src="./sign-studio.js"></script>
+  <script>
+    (function () {
+      var ids = ['theme', 'size', 'lounge', 'preset', 'couple', 'dateLine', 'customTitle', 'customBody'];
+      function getOpts() {
+        var o = {};
+        ids.forEach(function (id) { o[id] = document.getElementById(id).value; });
+        return o;
+      }
+      function render() {
+        var m = WeddingSignStudio.buildSignModel(getOpts());
+        var frame = document.getElementById('signFrame');
+        var inner = document.getElementById('signInner');
+        frame.className = 'sign-frame' + (m.size.key === '4x6' ? ' size-4x6' : '');
+        frame.style.background = m.theme.bg;
+        frame.style.border = '2px solid ' + m.theme.border;
+        inner.style.border = '1px solid ' + m.theme.innerRule;
+
+        var eb = document.getElementById('signEyebrow');
+        eb.textContent = m.eyebrow;
+        eb.style.color = m.theme.eyebrow;
+
+        var tt = document.getElementById('signTitle');
+        tt.textContent = m.title;
+        tt.style.color = m.theme.title;
+
+        var rl = document.getElementById('signRule');
+        rl.style.background = m.theme.accent;
+
+        var bd = document.getElementById('signBody');
+        bd.textContent = m.body;
+        bd.style.color = m.theme.body;
+
+        var cp = document.getElementById('signCouple');
+        cp.textContent = m.couple;
+        cp.style.color = m.theme.title;
+
+        var dt = document.getElementById('signDate');
+        dt.textContent = m.dateLine;
+        dt.style.color = m.theme.eyebrow;
+        dt.style.display = m.dateLine ? 'block' : 'none';
+
+        var ul = document.getElementById('checklistBox');
+        ul.innerHTML = m.checklist.map(function (c, i) {
+          return '<li><input type="checkbox" id="chk_' + i + '" checked />'
+            + '<label for="chk_' + i + '"><span class="chk-title">' + c.item + '</span>'
+            + '<span class="chk-note">' + c.category + ' — ' + c.note + '</span></label></li>';
+        }).join('');
+      }
+      ids.forEach(function (id) {
+        document.getElementById(id).addEventListener('input', render);
+        document.getElementById(id).addEventListener('change', render);
+      });
+      document.getElementById('printBtn').addEventListener('click', function () {
+        var html = WeddingSignStudio.renderStandalonePrintHtml(getOpts());
+        var w = window.open('', '_blank');
+        if (w) {
+          w.document.open();
+          w.document.write(html);
+          w.document.close();
+          setTimeout(function () { w.focus(); w.print(); }, 250);
+        } else {
+          window.print();
+        }
+      });
+      document.getElementById('downloadBtn').addEventListener('click', function () {
+        var opts = getOpts();
+        var html = WeddingSignStudio.renderStandalonePrintHtml(opts);
+        var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'wedding-restroom-sign-' + opts.size + '-' + opts.theme + '.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
