@@ -150,7 +150,7 @@
     var wIn = m.size.widthIn;
     var hIn = m.size.heightIn;
     return '<!doctype html><html lang="en"><head><meta charset="utf-8" />'
-      + '<title>' + escapeHtml(m.couple) + ' — Printable Wedding Restroom Sign (' + m.size.key + ')</title>'
+      + '<title>' + escapeHtml(m.couple) + ' — Printable Wedding Restroom Sign (' + m.size.key + ')<' + '/title>'
       + '<style>'
       + '@page { size: letter portrait; margin: 0.5in; }'
       + '* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }'
@@ -167,14 +167,14 @@
       + '.toolbar { margin-bottom: 16px; font-family: -apple-system, sans-serif; text-align: center; }'
       + '.toolbar button { padding: 10px 18px; border-radius: 999px; border: 1px solid #1c5b43; background: #1c5b43; color: #fff; font-weight: 600; cursor: pointer; font-size: 14px; }'
       + '@media print { body { background: #fff; padding: 0; min-height: auto; } .toolbar { display: none !important; } .frame { box-shadow: none; margin: 0 auto; } }'
-      + '</style></head><body>'
+      + '<' + '/style><' + '/head><body>'
       + '<div><div class="toolbar"><button onclick="window.print()">Print ' + escapeHtml(m.size.key) + ' Tent Sign (or Save as PDF)</button></div>'
       + '<div class="frame"><div class="inner">'
       + '<div class="eyebrow">' + escapeHtml(m.eyebrow) + '</div>'
       + '<div><h1>' + escapeHtml(m.title) + '</h1><div class="rule"></div><p class="body">' + escapeHtml(m.body) + '</p></div>'
       + '<div class="sig"><p class="couple">' + escapeHtml(m.couple) + '</p>'
       + (m.dateLine ? '<p class="date">' + escapeHtml(m.dateLine) + '</p>' : '')
-      + '</div></div></div></div></body></html>';
+      + '</div></div></div></div><' + '/body><' + '/html>';
   }
 
   return {
