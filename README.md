@@ -10,7 +10,7 @@ Free, zero-dependency, MIT-licensed JavaScript print generator and embeddable we
 - **Standalone GitHub Pages Demo**: [https://rocksit2013.github.io/wedding-bathroom-basket-sign/](https://rocksit2013.github.io/wedding-bathroom-basket-sign/)
 - **Companion Quantity Planner**: [Wedding Blotting Kit Calculator](https://pleasingcare.com/wedding-blotting-calculator/) ([`rocksit2013/wedding-blotting-calculator`](https://github.com/rocksit2013/wedding-blotting-calculator))
 - **Companion Weather Tool**: [PleasingCare Shine Index](https://pleasingcare.com/shine-index/) ([`rocksit2013/shine-index`](https://github.com/rocksit2013/shine-index))
-- **Editorial Restroom & Welcome Bag Guide**: [Wedding Bathroom Basket & Welcome Bag Guide](https://pleasingcare.com/blog/wedding-bathroom-emergency-basket-and-welcome-bag-blotting-paper-guide/)
+- **Editorial Restroom & Welcome Bag Guide**: [Wedding Bathroom Basket & Welcome Bag Guide](https://pleasingcare.com/wedding-bathroom-emergency-basket-and-welcome-bag-blotting-paper-guide/)
 
 ## Quick Start (Node.js / ESM / Browser)
 
